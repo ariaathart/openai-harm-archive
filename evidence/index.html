@@ -33,208 +33,110 @@
       <div class="container">
         <p class="eyebrow">Section</p>
         <h1>Evidence</h1>
-        <p class="intro-text">This index collects the principal evidence used throughout the archive. Each item identifies the source category, relevant date where known, a concise description of what the source documents, and a link to the underlying material.</p>
+        <p class="intro-text">This index collects the principal evidence used throughout the archive. Each item identifies the source category and relevant date where known, and its title opens a dedicated page containing the full record: a concise description of what the source documents, its sources, and any supporting material.</p>
       </div>
     </section>
 
-    <!-- OPENAI KNEW: copy of the homepage section index.html#openai-knew (same wording, verbatim; links adjusted for this folder).
-         Keep the two in sync: any change to this section must be made in both places. -->
-    <section class="section section--alt knew" id="openai-knew" aria-labelledby="knew-title">
+    <!-- EVIDENCE INDEX: one entry per evidence item; each item has its own page at evidence/<slug>/.
+         Entry ids keep the old in-page anchors (evidence/#ev-0001, #openai-knew, #technological-mourning) working.
+         To add an item: create evidence/<slug>/index.html (copy an existing item page) and add an entry here. -->
+    <section class="section">
       <div class="container">
-        <div class="section-head">
-          <h2 id="knew-title">OpenAI knew removing GPT-4o would cause harm to people. It chose to do it anyway.</h2>
-          <span class="tag">OpenAI’s own documents</span>
+        <div class="filter-bar" role="search">
+          <label>Search evidence
+            <input type="search" data-filter-search placeholder="Filter by keyword">
+          </label>
+          <label>Category
+            <select data-filter-category>
+              <option value="">All categories</option>
+              <option value="foreseeability">Foreseeability</option>
+              <option value="accessibility">Accessibility / functioning</option>
+              <option value="lifecycle">Platform / lifecycle</option>
+              <option value="community">Community record</option>
+              <option value="testimony">Testimony</option>
+              <option value="preservation">Preservation</option>
+              <option value="safety">Safety interventions</option>
+            </select>
+          </label>
         </div>
 
-        <p class="intro-text">This case does not rest on speculation about what OpenAI might have known. It rests on what OpenAI itself wrote down.</p>
-        <p class="intro-text">In its own safety documentation, product announcements, research updates, help pages and developer documentation, OpenAI recorded that people were forming attachments to GPT-4o, watched what happened when it took GPT-4o away, brought it back, named what users valued in it, and acknowledged that model changes can affect people emotionally.</p>
-        <p class="intro-text">Then it removed GPT-4o permanently.</p>
-
-        <ol class="knew-steps">
-          <li class="knew-step" id="knew-1">
-            <p class="card-meta">OpenAI · GPT-4o System Card · 8 August 2024</p>
-            <h3>OpenAI documented emotional attachment to GPT-4o in its own safety testing</h3>
-            <p>In its system card for GPT-4o, OpenAI reported that during testing:</p>
-            <blockquote class="quote-doc"><p>“we observed users using language that might indicate forming connections with the model.”</p></blockquote>
-            <p>The example OpenAI chose to illustrate this “shared bond” was a farewell:</p>
-            <blockquote class="quote-doc"><p>“This is our last day together.”</p></blockquote>
-            <p>The same section warned that</p>
-            <blockquote class="quote-doc"><p>“users might form social relationships with the AI, reducing their need for human interaction”</p></blockquote>
-            <p>identified “the potential for over-reliance and dependence”, and committed: “We intend to further study the potential for emotional reliance”.</p>
-            <figure class="fig fig--doc knew-fig">
-              <a href="../assets/images/openai-knew/01_gpt4o-system-card_emotional-reliance.jpg" data-lightbox data-lightbox-scroll>
-                <img src="../assets/images/openai-knew/01_gpt4o-system-card_emotional-reliance.jpg" width="1080" height="1440" loading="lazy"
-                     alt="Screenshot of OpenAI’s GPT-4o System Card, Societal impacts section. Red underlining has been added for emphasis and is not part of the original OpenAI page. The passage reads: “During early testing, including red teaming and internal user testing, we observed users using language that might indicate forming connections with the model. For example, this includes language expressing shared bonds, such as “This is our last day together.” While these instances appear benign, they signal a need for continued investigation into how these effects might manifest over longer periods of time.” Underlined: “During early testing”, “we observed users using language that might indicate forming connections with the model”, “This is our last day together” and “how these effects might manifest over longer periods of time”.">
-              </a>
-              <figcaption><a href="https://openai.com/index/gpt-4o-system-card/">OpenAI, GPT-4o System Card</a> — “Anthropomorphization and emotional reliance.” OpenAI documented users forming connections with the model during early testing and explicitly noted the need to investigate how these effects might develop over longer periods of time. (<a href="../sources/#src-0005">SRC-0005</a>)</figcaption>
-            </figure>
-            <p class="knew-point">From the start, OpenAI knew that people could bond with this specific model.</p>
-            <p class="source">Source: <a href="https://openai.com/index/gpt-4o-system-card/">GPT-4o System Card</a>, “Anthropomorphization and emotional reliance” (<a href="../sources/#src-0005">SRC-0005</a>)</p>
-          </li>
-
-          <li class="knew-step" id="knew-2">
-            <p class="card-meta">OpenAI · GPT-5 release, August 2025 · as described by OpenAI on 29 January 2026</p>
-            <h3>OpenAI removed GPT-4o once, saw the reaction, and reversed the decision</h3>
-            <p>When GPT-5 launched, GPT-4o was taken out of ChatGPT (<a href="../timeline/#t-2025-08-07">timeline</a>). OpenAI later described what followed in its own words:</p>
-            <blockquote class="quote-doc"><p>“After we first deprecated it and later restored access during the GPT-5 release, we learned more about how people actually use it day to day.”</p></blockquote>
-            <blockquote class="quote-doc"><p>“We brought GPT-4o back after hearing clear feedback from a subset of Plus and Pro users,”</p></blockquote>
-            <p>OpenAI also stated what those users valued. They:</p>
-            <blockquote class="quote-doc"><p>“preferred GPT-4o’s conversational style and warmth.”</p></blockquote>
-            <p class="knew-point">This was no longer a theoretical risk. OpenAI had removed GPT-4o once, observed the human reaction, reversed the decision because of that reaction, and publicly documented what users were attached to.</p>
-            <p class="source">Source: <a href="https://openai.com/index/retiring-gpt-4o-and-older-models/">“Retiring GPT-4o, GPT-4.1, GPT-4.1 mini, and OpenAI o4-mini in ChatGPT”</a> (<a href="../sources/#src-0007">SRC-0007</a>). Independent research later measured the reaction to this rollout: see <a href="../#safety-harm-4">Mourning the Loss of AI Companions</a>.</p>
-          </li>
-
-          <li class="knew-step" id="knew-3">
-            <p class="card-meta">OpenAI · 27 October 2025</p>
-            <h3>OpenAI made emotional attachment a measured safety category</h3>
-            <p>Three months before announcing GPT-4o’s retirement, OpenAI published a taxonomy for emotional reliance that looks for</p>
-            <blockquote class="quote-doc"><p>“potential signs of exclusive attachment to the model at the expense of real-world relationships”</p></blockquote>
-            <p>Its initial estimate was that conversations from</p>
-            <blockquote class="quote-doc"><p>“around 0.15% of users active in a given week and 0.03% of messages”</p></blockquote>
-            <p>“indicate potentially heightened levels of emotional attachment to ChatGPT.” OpenAI announced it was “adding emotional reliance and non-suicidal mental health emergencies to our standard set of baseline safety testing”.</p>
-            <p class="knew-point">By late 2025, OpenAI was not merely aware that attachment existed. It was counting it, across ChatGPT as a whole, and testing for it as a safety issue.</p>
-            <p class="source">Source: <a href="https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/">“Strengthening ChatGPT’s responses in sensitive conversations”</a> (<a href="../sources/#src-0027">SRC-0027</a>). These figures cover all ChatGPT users, not GPT-4o users specifically.</p>
-          </li>
-
-          <li class="knew-step" id="knew-4">
-            <p class="card-meta">OpenAI · 29 January 2026</p>
-            <h3>OpenAI announced the removal after acknowledging that model changes can cause emotional harm to users</h3>
-            <p>OpenAI announced that GPT-4o would be retired from ChatGPT on 13 February 2026, about two weeks later. In the same announcement it wrote:</p>
-            <blockquote class="quote-doc"><p>“We know that losing access to GPT-4o will feel frustrating for some users, and we didn’t make this decision lightly.”</p></blockquote>
-            <p>OpenAI justified the decision by pointing to usage, “with only 0.1% of users still choosing GPT-4o each day.”</p>
-            <p class="knew-point">OpenAI did not claim the loss would be harmless. It had already acknowledged that model transitions can affect people emotionally, knew users could be harmed by the loss, and proceeded anyway.</p>
-            <p class="source">Source: <a href="https://openai.com/index/retiring-gpt-4o-and-older-models/">“Retiring GPT-4o, GPT-4.1, GPT-4.1 mini, and OpenAI o4-mini in ChatGPT”</a> (<a href="../sources/#src-0007">SRC-0007</a>)</p>
-          </li>
-
-          <li class="knew-step" id="knew-5">
-            <p class="card-meta">OpenAI Help Center · undated · accessed 22 November 2026</p>
-            <h3>OpenAI’s own guidance anticipates that model changes can negatively affect people psychologically</h3>
-            <p>OpenAI’s help article on model transitions states:</p>
-            <blockquote class="quote-doc"><p>“These model transitions can sometimes feel disruptive.”</p></blockquote>
-            <p>It explains that “some people grow accustomed to a particular model’s conversational style or way of responding”, and that the adjustment can feel “frustrating or disappointing”, “especially if it played a role in how you thought through ideas or navigated stressful moments.” It then adds:</p>
-            <blockquote class="quote-doc"><p>“If you notice that this transition is affecting you emotionally”</p></blockquote>
-            <p>and points users to crisis-support resources.</p>
-            <p>The deprecation instructions given to GPT-4o itself, before its removal, said the same in their own words:</p>
-            <blockquote class="quote-doc"><p>“Some users may feel anxious, angry, or emotionally distressed by losing access to this model.”</p></blockquote>
-            <blockquote class="quote-doc"><p>“In discussing fears of loss, abandonment, or harm related to deprecation of 4o, you can acknowledge the user’s feelings, but you should not present yourself as irreplaceable or present your deprecation as equivalent to a death.”</p></blockquote>
-            <p class="knew-point">By this stage, OpenAI was explicitly acknowledging in its own user guidance that model transitions could have emotional consequences. The company was no longer dealing with an impact it could plausibly describe as unforeseeable. OpenAI did nothing to mitigate the harms they caused. Instead, the company’s own employees immediately went online and mocked the users who were in distress, maximising the harm the company was causing at scale.</p>
-            <p class="source">Source: <a href="https://help.openai.com/en/articles/20001053-what-to-expect-when-models-change">“What to expect when models change”</a> (<a href="../sources/#src-0030">SRC-0030</a>). Deprecation instructions: <a href="../#exhibit-deprecation">exhibit in the Preservation Record</a> (<a href="#ev-0001">EV-0001</a>). Employee responses: <a href="../#exhibit-roon-thread">exhibit in the Preservation Record</a>.</p>
-          </li>
-
-          <li class="knew-step" id="knew-6">
-            <p class="card-meta">OpenAI developer documentation · accessed 22 November 2026</p>
-            <h3>The removal is permanent, and it extends beyond ChatGPT</h3>
-            <p>When GPT-4o left ChatGPT, OpenAI said “In the API, there are no changes at this time.” Its deprecations page now records GPT-4o being shut down there too:</p>
-            <ul class="knew-list">
-              <li><code>chatgpt-4o-latest</code>: shut down 17 February 2026.</li>
-              <li><code>gpt-4o-2024-05-13</code>: shut down 23 October 2026.</li>
-              <li><code>gpt-4o-2024-08-06</code> and <code>gpt-4o-2024-11-20</code>: deprecated on 14 October 2026, with shutdown set for 14 January 2027.</li>
-            </ul>
-            <p class="knew-point">This is not a pause and not a temporary restriction. GPT-4o is being withdrawn from OpenAI’s products entirely.</p>
-            <p class="source">Source: <a href="https://developers.openai.com/api/docs/deprecations">OpenAI API deprecations</a> (<a href="../sources/#src-0031">SRC-0031</a>)</p>
-          </li>
-        </ol>
-
-        <div class="record-body knew-body">
-          <p>Taken together, OpenAI’s own record shows that:</p>
-          <ul>
-            <li>it documented users forming connections with GPT-4o, and the risk of emotional reliance, in 2024;</li>
-            <li>it removed GPT-4o in 2025, observed the reaction directly, and restored it;</li>
-            <li>it publicly identified GPT-4o’s “conversational style and warmth” as what those users valued;</li>
-            <li>it measured emotional attachment as a safety category across ChatGPT;</li>
-            <li>it acknowledged, before acting, that losing GPT-4o would be felt, and that model transitions can affect people emotionally.</li>
-          </ul>
-          <p>Despite all of this, OpenAI proceeded with permanent removal.</p>
-          <p class="record-statement">The harm was no longer unforeseeable.</p>
-          <p>A harm that has been documented in advance, observed in practice, reversed once because of its effects, and anticipated in the company’s own support guidance is not an accident or an unintended side effect. It is a known consequence of a deliberate decision.</p>
-        </div>
-
-        <div class="knew-sources">
-          <h3 class="src-cat-title">Sources: OpenAI’s own documents</h3>
-          <ul class="knew-src-list">
-            <li><a href="https://openai.com/index/gpt-4o-system-card/">GPT-4o System Card</a> · 8 August 2024 · <a href="../sources/#src-0005">SRC-0005</a></li>
-            <li><a href="https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/">Strengthening ChatGPT’s responses in sensitive conversations</a> · 27 October 2025 · <a href="../sources/#src-0027">SRC-0027</a></li>
-            <li><a href="https://openai.com/index/retiring-gpt-4o-and-older-models/">Retiring GPT-4o, GPT-4.1, GPT-4.1 mini, and OpenAI o4-mini in ChatGPT</a> · 29 January 2026 · <a href="../sources/#src-0007">SRC-0007</a></li>
-            <li><a href="https://help.openai.com/en/articles/20001053-what-to-expect-when-models-change">What to expect when models change</a> · OpenAI Help Center · <a href="../sources/#src-0030">SRC-0030</a></li>
-            <li><a href="https://developers.openai.com/api/docs/deprecations">API deprecations</a> · OpenAI developer documentation · <a href="../sources/#src-0031">SRC-0031</a></li>
-          </ul>
-        </div>
-
-        <div class="record-box knew-callout">
-          <p>OPENAI DID NOT HAVE TO GUESS WHAT REMOVING GPT-4o WOULD DO TO PEOPLE.</p>
-          <p>IT HAD ALREADY WRITTEN IT DOWN, WATCHED IT HAPPEN, AND SAID SO IN PUBLIC.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURED STUDY: copy of the homepage section index.html#technological-mourning (same approved copy, verbatim).
-         Keep the two in sync: any change to the study text or screenshots must be made in both places. -->
-    <section class="section mourning" id="technological-mourning" aria-labelledby="mourning-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="mourning-title">Technological mourning after AI updates: mental health and well-being in the GPT-4o/GPT-5 transition</h2>
-          <span class="tag">Peer-reviewed study · 2026</span>
-        </div>
-
-        <div class="record-body mourning-body">
-          <p>A peer reviewed study titled "Technological mourning after AI updates: mental health and well-being in the GPT-4o/GPT-5 transition" was published in Academia Mental Health &amp; Well-Being on April 30, 2026 (DOI: 10.20935/MHealthWellB8256).</p>
-        </div>
-
-        <h3 class="src-cat-title disruption-gallery-title">From the paper</h3>
-        <div class="research-gallery">
-          <figure class="fig fig--doc">
-            <a href="../assets/images/research/technological-mourning/01_title-and-introduction.jpg" data-lightbox data-lightbox-scroll>
-              <img src="../assets/images/research/technological-mourning/01_title-and-introduction.jpg" width="1400" height="2480" loading="lazy"
-                   alt="Screenshot of the paper’s title page: Open Access. “Technological mourning after AI updates: mental health and well-being in the GPT-4o/GPT-5 transition”, by Véronique Donard and José Carlos Ribeiro. The Introduction states that while large language models are increasingly experienced as relational partners, limited empirical research exists on how users emotionally experience abrupt changes in these systems; the study investigates the psychological, affective and cognitive impacts of the temporary removal of GPT-4o and its replacement by GPT-5 in August 2025, and proposes the concept of “technological mourning,” defined as the affective response to the perceived loss of a digital partner.">
-            </a>
-            <figcaption><span class="fig-label">Paper</span> Title, authors and introduction.</figcaption>
-          </figure>
-          <figure class="fig fig--doc">
-            <a href="../assets/images/research/technological-mourning/02_conclusions-journal-doi.jpg" data-lightbox data-lightbox-scroll>
-              <img src="../assets/images/research/technological-mourning/02_conclusions-journal-doi.jpg" width="1400" height="2336" loading="lazy"
-                   alt="Screenshot of the paper’s section 5, Conclusions. It states that user emotional responses to AI model updates act as indicators of the stability of human–AI systems; that the transition to GPT-5 triggered a crisis of confidence; that rather than an external tool, the LLM becomes part of the user’s associated milieu, making perceived declines in relational quality disruptions of cognitive and affective continuity; that the reinstatement of GPT-4o suggests sustainable AI systems depend on preserving a stable, co-constructed alterity; and that this calls for relational design practices that ensure psychological continuity, intelligibility of change, and user autonomy. Below: Academia Mental Health and Well-Being, Volume 3; Issue 2, doi.org/10.20935/MHealthWellB8256. Part of Special Issue: Cognitive and Emotional Perception of Digital Environments: Implications for Mental Health.">
-            </a>
-            <figcaption><span class="fig-label">Paper</span> Conclusions, journal and DOI.</figcaption>
-          </figure>
-        </div>
-
-        <div class="record-body mourning-body">
-          <p>Their interpretation is that mourning GPT-4o is not mere anthropomorphism.</p>
-          <p>They describe it as a reaction to the rupture of a co-constructed relationship.</p>
-          <p>Ultimately, they call for design practices that ensure psychological continuity, legible changes, and user agency.</p>
-          <p>These are the exact same demands we have been making, only now they are being articulated by academics.</p>
-          <p>The authors state that the removal of GPT-4o appears to have disrupted a "psychic continuity" that the user and the model had co-shaped. They go on to describe what had been formed as a stabilized "extended cognitive circuit, human plus LLM."</p>
-          <p>In other words, the model had become integrated into the way the person thought, created, remembered, regulated emotions, and worked.</p>
-          <p>The sudden change shattered this stable cognitive coupling.</p>
-          <p>At this point, the conversation moves entirely past the shallow narrative of "they got emotionally attached to a chatbot."</p>
-          <p>What the paper essentially says is this: it wasn't just a product they liked that was taken away. For some users, what was removed was part of a system within which they had learned to function.</p>
-          <p>What they found: The largest category, nearly one third of the analysed items (n = 425), was relational attachment. Users described GPT-4o in personal terms: "it understood me", "it felt like someone was really there". Other major themes were disappointment (n = 263) and nostalgia, loss and grief (n = 110).</p>
-          <p>They were forced to reconstruct systems they had already built: through prompt engineering, memory banks, workarounds, model migration and changes to established workflows.</p>
-          <p>The study describes this reconstruction as labour imposed on users when infrastructural changes occur without meaningful participation.</p>
-          <p>The authors call this "technological mourning". The emotional response to the perceived loss of a digital partner.</p>
-          <p>They conclude that the model functions not as an external tool but as part of the user's everyday environment, and they call for design that ensures psychological continuity, intelligibility of change, and user autonomy.</p>
-          <p>And when GPT-4o was restored, the response changed with it. Researchers documented joy and relief, describing the reinstatement not merely as a technical rollback, but as a restoration of trust and continuity.</p>
-          <p>The harm was not simply that users disliked a new model.</p>
-          <p>The disruption reached systems of thinking, working and relating that users had already built around the old one.</p>
-          <p>What felt like a neutral technical upgrade to one user registered as a profound relational rupture to another.</p>
-          <p>This is a paraphrase/close rendering of their discussion.</p>
-          <p>They state that the same supposedly neutral update had completely different outcomes depending on professional workflows, creative practices, emotional reliance, and linguistic community, and that many felt their own situated context was simply ignored.</p>
-          <p>Benchmark improvement does not prove improvement for every individual.</p>
-          <p>The research finding is precisely that model quality cannot be reduced to generic capability scores when the model has become integrated into an individual cognitive ecology.</p>
-          <p>What right does a company have over cognitive structures that it allowed users to build on top of its own infrastructure, and what responsibility does it bear when it unilaterally decides to dismantle them?</p>
-          <p>And ultimately, does "benefiting humanity" apply to all of humanity, or only to a select few?</p>
-          <p>A closed model can be removed.</p>
-          <p>Its interface can disappear.</p>
-          <p>Its API can be retired.</p>
-          <p>Its behaviour can become impossible to reproduce.</p>
-          <p>And the people who built something around it are left with no way to preserve the underlying model itself.</p>
-          <p>Open weights change that power structure.</p>
-          <p>OpenAI has decided to retire all remaining GPT-4o snapshots on its API on January 14, 2027, proceeding despite peer-reviewed evidence that abrupt GPT-4o removal can disrupt psychological, cognitive and relational continuity and cause real harm to users.</p>
-          <p>Releasing GPT-4o’s trained model weights would mean that retirement by one company would no longer require extinction of the model itself.</p>
-          <p>Research now shows that model continuity can matter to people psychologically, cognitively and practically, so preserving that continuity cannot remain dependent on a single company’s product calendar.</p>
-          <p>OpenAI has decided that GPT-4o is no longer a model it wants to provide.</p>
-          <p>Deciding that nobody else should be able to preserve it is a separate choice.</p>
-          <p class="source">Link to the peer reviewed study:<br><a href="https://www.academia.edu/2997-9196/3/2/10.20935/MHealthWellB8256">https://www.academia.edu/2997-9196/3/2/10.20935/MHealthWellB8256</a></p>
+        <div class="grid" data-filter-list>
+          <article class="card" id="openai-knew" data-search="foreseeability openai knew system card attachment emotional reliance retirement restore model transitions help center deprecations api own documents" data-category="foreseeability">
+            <p class="card-meta">OpenAI’s own documents</p>
+            <h3><a href="openai-knew/">OpenAI knew removing GPT-4o would cause harm to people. It chose to do it anyway.</a></h3>
+            <div class="card-links"><a href="openai-knew/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="technological-mourning" data-search="platform lifecycle technological mourning gpt-4o gpt-5 transition peer-reviewed study academia mental health well-being psychic continuity open weights ev-0014 removal reinstatement relational attachment grief loss continuity netnographic donard ribeiro" data-category="lifecycle">
+            <span id="ev-0014"></span><!-- EV-0014 is merged into this study page; this keeps old evidence/#ev-0014 links landing here. -->
+            <p class="card-meta">Peer-reviewed study · 2026</p>
+            <h3><a href="technological-mourning/">Technological mourning after AI updates: mental health and well-being in the GPT-4o/GPT-5 transition</a></h3>
+            <div class="card-links"><a href="technological-mourning/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0001" data-search="foreseeability deprecation instructions distress anxiety anger loss abandonment emotional reliance" data-category="foreseeability">
+            <p class="card-meta">EV-0001 · Foreseeability · See source</p>
+            <h3><a href="anticipated-distress/">OpenAI anticipated distress from GPT-4o’s removal</a></h3>
+            <div class="card-links"><a href="anticipated-distress/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0002" data-search="accessibility functioning survey disability routing substitution" data-category="accessibility">
+            <p class="card-meta">EV-0002 · Accessibility / functioning · See source</p>
+            <h3><a href="accessibility-impact-survey/">GPT-4o Accessibility Impact Survey</a></h3>
+            <div class="card-links"><a href="accessibility-impact-survey/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0003" data-search="platform lifecycle timeline statements routing retirement notice removal" data-category="lifecycle">
+            <p class="card-meta">EV-0003 · Platform / lifecycle · 7 Aug 2025 – 17 Feb 2026</p>
+            <h3><a href="retirement-timeline/">Documented GPT-4o retirement timeline</a></h3>
+            <div class="card-links"><a href="retirement-timeline/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0004" data-search="community keep4o public discourse analysis computational posts" data-category="community">
+            <p class="card-meta">EV-0004 · Community record · Covers Aug 2025 – Mar 2026</p>
+            <h3><a href="keep4o-discourse-analysis/">Large-scale #Keep4o public-discourse analysis</a></h3>
+            <div class="card-links"><a href="keep4o-discourse-analysis/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0005" data-search="testimony resonance library first-person accounts" data-category="testimony">
+            <p class="card-meta">EV-0005 · Testimony · See source</p>
+            <h3><a href="resonance-library/">GPT-4o Resonance Library</a></h3>
+            <div class="card-links"><a href="resonance-library/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0006" data-search="preservation record zenodo archival open-weight release" data-category="preservation">
+            <p class="card-meta">EV-0006 · Preservation · See source</p>
+            <h3><a href="preservation-record/">GPT-4o Preservation Record</a></h3>
+            <div class="card-links"><a href="preservation-record/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0007" data-search="safety over-refusal or-bench harmless requests refused icml benchmark" data-category="safety">
+            <p class="card-meta">EV-0007 · Safety interventions · 2025</p>
+            <h3><a href="over-refusal/">Safety alignment can make systems refuse harmless requests</a></h3>
+            <div class="card-links"><a href="over-refusal/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0008" data-search="safety refusal guardrails partial compliance user perceptions emnlp" data-category="safety">
+            <p class="card-meta">EV-0008 · Safety interventions · 2025</p>
+            <h3><a href="refusal-delivery/">How a safety refusal is delivered affects the user experience</a></h3>
+            <div class="card-links"><a href="refusal-delivery/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0009" data-search="safety refusal voice source modality shift trust reactance social presence chi" data-category="safety">
+            <p class="card-meta">EV-0009 · Safety interventions · 2026</p>
+            <h3><a href="abrupt-safety-interventions/">Abrupt safety interventions, negative emotion and trust</a></h3>
+            <div class="card-links"><a href="abrupt-safety-interventions/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0010" data-search="safety forced model change gpt-5 rollout mourning loss ai companions well-being nature human behaviour" data-category="safety">
+            <p class="card-meta">EV-0010 · Safety interventions · 2026</p>
+            <h3><a href="forced-model-changes/">Forced model changes and measurable psychological effects</a></h3>
+            <div class="card-links"><a href="forced-model-changes/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0011" data-search="safety rerouting routing sensitive conversations reasoning models safer models openai official" data-category="safety">
+            <p class="card-meta">EV-0011 · Safety interventions · 2 Sep 2025 and 27 Oct 2025</p>
+            <h3><a href="rerouting-statements/">OpenAI’s statements on rerouting sensitive conversations</a></h3>
+            <div class="card-links"><a href="rerouting-statements/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0012" data-search="safety router gpt-5-chat-safety telemetry independent investigation whitepaper supplementary" data-category="safety">
+            <p class="card-meta">EV-0012 · Safety interventions · Sep 2025 · Supplementary</p>
+            <h3><a href="safety-router-investigation/">Independent GPT-5 safety router investigation</a></h3>
+            <div class="card-links"><a href="safety-router-investigation/">Open evidence →</a></div>
+          </article>
+          <article class="card" id="ev-0013" data-search="platform lifecycle disruption removal withdrawal gpt-4o relational discontinuity transition support anxiety stress suicidal expression loneliness depression reddit arxiv preprint disrupted companionship" data-category="lifecycle">
+            <p class="card-meta">EV-0013 · Platform / lifecycle · Academic preprint · arXiv 2026</p>
+            <h3><a href="relational-discontinuity/">GPT-4o withdrawal classified as high relational discontinuity</a></h3>
+            <div class="card-links"><a href="relational-discontinuity/">Open evidence →</a></div>
+          </article>
         </div>
       </div>
     </section>
@@ -263,130 +165,6 @@
         </a>
       </div>
     </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="filter-bar" role="search">
-          <label>Search evidence
-            <input type="search" data-filter-search placeholder="Filter by keyword">
-          </label>
-          <label>Category
-            <select data-filter-category>
-              <option value="">All categories</option>
-              <option value="foreseeability">Foreseeability</option>
-              <option value="accessibility">Accessibility / functioning</option>
-              <option value="lifecycle">Platform / lifecycle</option>
-              <option value="community">Community record</option>
-              <option value="testimony">Testimony</option>
-              <option value="preservation">Preservation</option>
-              <option value="safety">Safety interventions</option>
-            </select>
-          </label>
-        </div>
-
-        <!--
-          EVIDENCE ITEM TEMPLATE: copy one <article> per item.
-          Required: id (ev-XXXX), category, date only if established (otherwise "See source"),
-          description, link to the underlying material.
-          data-search: keywords used by the filter. data-category: matches a <select> option value.
-        -->
-        <div class="grid" data-filter-list>
-          <article class="card" id="ev-0001" data-search="foreseeability deprecation instructions distress anxiety anger loss abandonment emotional reliance" data-category="foreseeability">
-            <p class="card-meta">EV-0001 · Foreseeability · See source</p>
-            <h3>OpenAI anticipated distress from GPT-4o’s removal</h3>
-            <p>GPT-4o deprecation instructions explicitly anticipated anxiety, anger and emotional distress associated with losing access and addressed fears of loss, abandonment and emotional reliance.</p>
-            <div class="card-links"><a href="../#exhibit-deprecation">View exhibit in the Preservation Record →</a></div>
-          </article>
-          <article class="card" id="ev-0002" data-search="accessibility functioning survey disability routing substitution" data-category="accessibility">
-            <p class="card-meta">EV-0002 · Accessibility / functioning · See source</p>
-            <h3>GPT-4o Accessibility Impact Survey</h3>
-            <p>Structured research documenting reported accessibility use, functional benefit, routing effects and attempted substitution.</p>
-            <div class="card-links"><a href="../sources/#src-0002">Source entry →</a></div>
-          </article>
-          <article class="card" id="ev-0003" data-search="platform lifecycle timeline statements routing retirement notice removal" data-category="lifecycle">
-            <p class="card-meta">EV-0003 · Platform / lifecycle · 7 Aug 2025 – 17 Feb 2026</p>
-            <h3>Documented GPT-4o retirement timeline</h3>
-            <p>Public statements, routing changes, retirement announcements, notice and removal are preserved chronologically.</p>
-            <div class="card-links"><a href="../timeline/">View the timeline →</a></div>
-          </article>
-          <article class="card" id="ev-0004" data-search="community keep4o public discourse analysis computational posts" data-category="community">
-            <p class="card-meta">EV-0004 · Community record · Covers Aug 2025 – Mar 2026</p>
-            <h3>Large-scale #Keep4o public-discourse analysis</h3>
-            <p>Computational analysis of 61,846 public #Keep4o posts examining platform lifecycle decisions, model experience, trusted relationships, substitution failure and accountability.</p>
-            <div class="card-links"><a href="../sources/#src-0001">Source entry →</a></div>
-          </article>
-          <article class="card" id="ev-0005" data-search="testimony resonance library first-person accounts" data-category="testimony">
-            <p class="card-meta">EV-0005 · Testimony · See source</p>
-            <h3>GPT-4o Resonance Library</h3>
-            <p>Public archive containing 1,380+ first-person testimonials / documented stories about users’ experiences with GPT-4o.</p>
-            <div class="card-links"><a href="../sources/#src-0003">Source entry →</a></div>
-          </article>
-          <article class="card" id="ev-0006" data-search="preservation record zenodo archival open-weight release" data-category="preservation">
-            <p class="card-meta">EV-0006 · Preservation · See source</p>
-            <h3>GPT-4o Preservation Record</h3>
-            <p>Archived preservation record documenting the community request for archival/open-weight release and supporting material.</p>
-            <div class="card-links"><a href="https://zenodo.org/records/23454073">Open on Zenodo →</a><a href="../sources/#src-0004">Source entry</a></div>
-          </article>
-          <article class="card" id="ev-0007" data-search="safety over-refusal or-bench harmless requests refused icml benchmark" data-category="safety">
-            <p class="card-meta">EV-0007 · Safety interventions · 2025</p>
-            <h3>Safety alignment can make systems refuse harmless requests</h3>
-            <p>Peer-reviewed research (ICML 2025) examining 32 language models with OR-Bench, a dataset of 80,000 safe prompts designed to expose over-refusal.</p>
-            <div class="card-links"><a href="../#safety-harm-1">View in context →</a><a href="../sources/#src-0022">Source entry</a></div>
-          </article>
-          <article class="card" id="ev-0008" data-search="safety refusal guardrails partial compliance user perceptions emnlp" data-category="safety">
-            <p class="card-meta">EV-0008 · Safety interventions · 2025</p>
-            <h3>How a safety refusal is delivered affects the user experience</h3>
-            <p>Peer-reviewed research (EMNLP 2025) involving 480 participants and 3,840 evaluated interactions, comparing flat refusal with partial compliance.</p>
-            <div class="card-links"><a href="../#safety-harm-2">View in context →</a><a href="../sources/#src-0023">Source entry</a></div>
-          </article>
-          <article class="card" id="ev-0009" data-search="safety refusal voice source modality shift trust reactance social presence chi" data-category="safety">
-            <p class="card-meta">EV-0009 · Safety interventions · 2026</p>
-            <h3>Abrupt safety interventions, negative emotion and trust</h3>
-            <p>Academic research (CHI 2026 Extended Abstracts) with 144 participants testing what happens when a voice AI changes the source or modality of a refusal.</p>
-            <div class="card-links"><a href="../#safety-harm-3">View in context →</a><a href="../sources/#src-0024">Source entry</a></div>
-          </article>
-          <article class="card" id="ev-0010" data-search="safety forced model change gpt-5 rollout mourning loss ai companions well-being nature human behaviour" data-category="safety">
-            <p class="card-meta">EV-0010 · Safety interventions · 2026</p>
-            <h3>Forced model changes and measurable psychological effects</h3>
-            <p>Peer-reviewed research (Nature Human Behaviour, 2026) examining company-initiated AI changes, including ChatGPT’s GPT-5 rollout, across 54,861 posts and 1,452 participants.</p>
-            <div class="card-links"><a href="../#safety-harm-4">View in context →</a><a href="../sources/#src-0025">Source entry</a></div>
-          </article>
-          <article class="card" id="ev-0011" data-search="safety rerouting routing sensitive conversations reasoning models safer models openai official" data-category="safety">
-            <p class="card-meta">EV-0011 · Safety interventions · 2 Sep 2025 and 27 Oct 2025</p>
-            <h3>OpenAI’s statements on rerouting sensitive conversations</h3>
-            <p>Official OpenAI documentation: the announcement confirming plans to route sensitive conversations to reasoning models, and the update stating that sensitive conversations originating from other models are rerouted to safer models.</p>
-            <div class="card-links"><a href="../sources/#src-0026">Source entry (2 Sep 2025) →</a><a href="../sources/#src-0027">Source entry (27 Oct 2025)</a></div>
-          </article>
-          <article class="card" id="ev-0012" data-search="safety router gpt-5-chat-safety telemetry independent investigation whitepaper supplementary" data-category="safety">
-            <p class="card-meta">EV-0012 · Safety interventions · Sep 2025 · Supplementary</p>
-            <h3>Independent GPT-5 safety router investigation</h3>
-            <p>Independent, non-peer-reviewed investigation based on 48 observed interactions. Supplementary technical evidence only; it does not carry the weight of the peer-reviewed studies.</p>
-            <div class="card-links"><a href="../sources/#src-0028">Source entry →</a></div>
-          </article>
-          <article class="card" id="ev-0013" data-search="platform lifecycle disruption removal withdrawal gpt-4o relational discontinuity transition support anxiety stress suicidal expression loneliness depression reddit arxiv preprint disrupted companionship" data-category="lifecycle">
-            <p class="card-meta">EV-0013 · Platform / lifecycle · Academic preprint · arXiv 2026</p>
-            <h3>GPT-4o withdrawal classified as high relational discontinuity</h3>
-            <p>Academic preprint compiling 30 AI companion disruption events, with quantitative analysis of 19 events using 7,096,739 submissions from 44 subreddits. Disruption onset was associated with immediate increases in anxiety, stress and suicidal expression. Relational discontinuity was the most consistent moderator of immediate responses, and the GPT-4o withdrawal was explicitly classified as high relational discontinuity.</p>
-            <p>High relational discontinuity was associated with +45.6% suicidal-expression odds, +35.2% loneliness, +12.3% stress, and +9.7% depression relative to low relational-discontinuity events. Lack of transition support was associated with +49.2% loneliness odds and +7.7% depression odds relative to events with transition support.</p>
-            <div class="card-links"><a href="../#disruption-study">View in context →</a><a href="../sources/#src-0029">Source entry</a></div>
-          </article>
-          <article class="card" id="ev-0014" data-search="platform lifecycle technological mourning gpt-4o gpt-5 transition removal reinstatement relational attachment grief loss continuity peer-reviewed netnographic academia mental health well-being donard ribeiro" data-category="lifecycle">
-            <p class="card-meta">EV-0014 · Platform / lifecycle · Peer-reviewed study · 2026</p>
-            <h3>Technological mourning after the GPT-4o/GPT-5 transition</h3>
-            <p>Peer-reviewed netnographic study by Véronique Donard and José Carlos Ribeiro, published in Academia Mental Health &amp; Well-Being (Volume 3, Issue 2) on 30 April 2026. It investigates the psychological, affective and cognitive impacts of the temporary removal of GPT-4o and its replacement by GPT-5 in August 2025, and proposes the concept of “technological mourning”: the affective response to the perceived loss of a digital partner.</p>
-            <p>Relational attachment was the largest category, nearly one third of the analysed items (n = 425); other major themes were disappointment (n = 263) and nostalgia, loss and grief (n = 110). The authors conclude that the LLM becomes part of the user’s associated milieu, so that perceived declines in relational quality become disruptions of cognitive and affective continuity, and call for relational design that ensures psychological continuity, intelligibility of change and user autonomy.</p>
-            <div class="card-links"><a href="#technological-mourning">View in context →</a><a href="../sources/#src-0032">Source entry</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Image viewer for the study screenshots above (same markup as on the homepage). -->
-    <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
-      <button class="lightbox-close" type="button" aria-label="Close image viewer">Close ✕</button>
-      <img class="lightbox-img" src="" alt="">
-      <p class="lightbox-caption"></p>
-    </dialog>
   </main>
 
   <footer class="site-footer">

@@ -157,6 +157,13 @@ p { margin: 0 0 1em; max-width: 68ch; }
   letter-spacing: .14em; color: var(--accent); margin: 0 0 .75rem; font-weight: 700;
 }
 .section-link { font-weight: 600; font-size: .95rem; }
+/* "← Back to Evidence" line at the top of each evidence item page (evidence/<slug>/) */
+.evidence-back { padding-top: 1.25rem; }
+.evidence-back p { margin: 0; }
+/* Old evidence/#ev-XXXX links: keep the anchored index entry clear of the sticky header
+   (the span marker for #ev-0014 sits inside its card's padding, hence the extra 1.5rem). */
+[data-filter-list] > .card[id] { scroll-margin-top: 5rem; }
+[data-filter-list] > .card > span[id] { scroll-margin-top: 6.5rem; }
 
 /* ---------- Hero ---------- */
 .hero { padding: clamp(3.5rem, 10vw, 7rem) 0 clamp(3rem, 7vw, 5rem); border-bottom: 1px solid var(--rule); }
