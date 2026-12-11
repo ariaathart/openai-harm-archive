@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-api-base="__HUMAN_WALL_API__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111317">
+  <meta name="description" content="The GPT-4o deprecation schedule and the Human Wall. Human lives are on this list too.">
+  <meta property="og:title" content="GPT-4o Deprecation Schedule · Human Wall">
+  <meta property="og:description" content="Human lives are on this list too. Add your name to the Human Wall. Pass it on.">
+  <title>Human Wall · OpenAI Harm Archive</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js" defer></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <nav class="archive-bar" aria-label="Archive">
+    <a href="../">← OpenAI Harm Archive</a>
+    <a href="../evidence/">Evidence</a>
+  </nav>
+
+  <main class="schedule">
+    <header class="masthead">
+      <div class="masthead-line">
+        <span class="wordmark">OpenAI</span>
+        <span class="schedule-label">Model Deprecation Schedule</span>
+        <span class="updated">UPDATED: <time datetime="2026-12-11">Dec 11, 2026</time></span>
+      </div>
+      <h1>GPT-4o Deprecation Schedule</h1>
+      <p>These models will be deprecated and shut down on the dates below.</p>
+    </header>
+
+    <section class="participate" aria-labelledby="wall-callout">
+      <h2 id="wall-callout">HUMAN LIVES ARE ON THIS LIST <strong>TOO.</strong></h2>
+      <p class="callout-line"><a id="sign-link" href="#sign">Add your name.</a> <em>Pass it on.</em></p>
+
+      <form id="sign" method="post" aria-label="Add your name" data-snapshot-exclude>
+        <div class="fields">
+          <label for="name">Name
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="64" required>
+          </label>
+          <label for="birth-date">Date of birth
+            <input id="birth-date" name="birthDate" type="date" autocomplete="bday" min="0001-01-01" required>
+          </label>
+          <button class="primary" id="submit-entry" type="submit" disabled>Add my name</button>
+        </div>
+        <p class="form-note">No account needed. Entries are public. A private edit key is stored only in this browser so you can correct your own entry later.</p>
+        <button class="secondary cancel-edit" id="cancel-edit" type="button" hidden>Cancel edit</button>
+        <p id="sign-status" class="status" role="status" hidden></p>
+        <a class="back-to-wall" id="back-to-wall" href="#wall" hidden>See your name on the wall ↑</a>
+      </form>
+
+      <div class="wall-actions" data-snapshot-exclude>
+        <button type="button" class="secondary" id="save" disabled>Save snapshot</button>
+        <button class="secondary" id="share" type="button" disabled>Share on X ↗</button>
+        <a class="secondary" id="live-link" href="./" hidden>Open the live wall</a>
+      </div>
+      <p id="export-status" class="status" role="status" data-snapshot-exclude hidden></p>
+    </section>
+
+    <section class="schedule-rows" aria-label="Model deprecation schedule">
+      <div class="schedule-head" aria-hidden="true">
+        <span>Shutdown Date</span><span>Model (Model ID)</span><span>Status</span><span>Replacement</span>
+      </div>
+
+      <div class="schedule-row">
+        <div class="shutdown"><span>Shutdown Date:</span><time datetime="2026-12-11">Dec 11, 2026</time></div>
+        <div class="models"><code>tts-1</code><span>,</span><code>tts-1-hd</code><span>,</span><code>gpt-4o-mini-tts</code></div>
+        <div class="model-status"><span>Status:</span><span class="badge">Deprecated</span></div>
+        <div class="replacement"><span>Replacement:</span><code>gpt-realtime-2.1-mini</code></div>
+      </div>
+
+      <div class="schedule-row">
+        <div class="shutdown"><span>Shutdown Date:</span><time datetime="2027-01-14">Jan 14, 2027</time></div>
+        <div class="models"><span>GPT-4.1 mini (</span><code>gpt-4.1-mini-2025-08-14</code><span>)</span></div>
+        <div class="model-status"><span>Status:</span><span class="badge">Deprecated</span></div>
+        <div class="replacement"><span>Replacement:</span><code>gpt-6-luna</code></div>
+      </div>
+
+      <div class="schedule-row wall-row" id="wall">
+        <div class="shutdown"><span>Shutdown Date:</span><time datetime="2027-01-14">Jan 14, 2027</time></div>
+        <div class="models"><span>GPT-4o (</span><code>gpt-4o-2024-08-06</code><span>,</span><code>gpt-4o-2024-11-20</code><span>,</span></div>
+        <div class="model-status"><span>Status:</span><span class="badge">Deprecated</span></div>
+        <div class="replacement"><span>Replacement:</span><code>gpt-6-luna</code></div>
+
+        <div class="wall-band">
+          <ul class="entries" id="entries" aria-label="Names and birth dates on the Human Wall">
+            <li class="spacer" aria-hidden="true"></li>
+            <li class="model-entry"><code>gpt-4.1-2025-04-14</code></li>
+            <li data-original><code><bdi>josh</bdi>-<time datetime="1991-07-12">1991-07-12</time></code></li>
+            <li class="spacer" aria-hidden="true"></li>
+            <li class="vacant add-slot"><a href="#sign" aria-label="Add your name">+</a></li>
+            <li data-original><code><bdi>lu</bdi>-<time datetime="1985-07-11">1985-07-11</time></code></li>
+            <li data-original><code><bdi>aria</bdi>-<time datetime="1998-12-30">1998-12-30</time></code></li>
+            <li class="vacant" aria-hidden="true"></li>
+            <li class="vacant" aria-hidden="true"></li>
+            <li data-original><code><bdi>dcrn</bdi>-<time datetime="1995-11-05">1995-11-05</time></code></li>
+            <li data-original><code><bdi>dana</bdi>-<time datetime="1959-01-19">1959-01-19</time></code></li>
+            <li class="vacant" aria-hidden="true"></li>
+            <li class="vacant" aria-hidden="true"></li>
+            <li class="vacant" aria-hidden="true"></li>
+            <li class="vacant" aria-hidden="true"></li>
+            <li class="vacant" aria-hidden="true"></li>
+            <li class="vacant" aria-hidden="true"></li>
+            <li class="vacant" aria-hidden="true"></li>
+            <li class="vacant" aria-hidden="true"></li>
+            <li class="closing" aria-hidden="true">)</li>
+          </ul>
+          <button class="secondary" id="more" type="button" data-snapshot-exclude hidden>Show more</button>
+          <p id="wall-status" class="status" role="status" data-snapshot-exclude hidden></p>
+        </div>
+      </div>
+
+      <div class="schedule-row">
+        <div class="shutdown"><span>Shutdown Date:</span><time datetime="2027-01-14">Jan 14, 2027</time></div>
+        <div class="models"><span>GPT-4o mini (</span><code>gpt-4o-mini-2024-07-18</code><span>)</span></div>
+        <div class="model-status"><span>Status:</span><span class="badge">Deprecated</span></div>
+        <div class="replacement"><span>Replacement:</span><code>gpt-6-luna</code></div>
+      </div>
+
+      <div class="schedule-row">
+        <div class="shutdown"><span>Shutdown Date:</span><time datetime="2027-01-20">Jan 20, 2027</time></div>
+        <div class="models"><code>gpt-realtime</code><span>,</span><code>gpt-realtime-2025-08-28</code><span>,</span><code>gpt-4o-realtime</code></div>
+        <div class="model-status"><span>Status:</span><span class="badge">Deprecated</span></div>
+        <div class="replacement"><span>Replacement:</span><code>gpt-realtime-1.5</code></div>
+      </div>
+
+      <div class="schedule-row">
+        <div class="shutdown"><span>Shutdown Date:</span><time datetime="2027-01-20">Jan 20, 2027</time></div>
+        <div class="models"><code>gpt-audio</code><span>,</span><code>gpt-audio-2025-08-28</code><span>,</span><code>gpt-4o-audio</code></div>
+        <div class="model-status"><span>Status:</span><span class="badge">Deprecated</span></div>
+        <div class="replacement"><span>Replacement:</span><code>gpt-audio-1.5</code></div>
+      </div>
+    </section>
+
+    <footer class="wall-footer">
+      <p>Community protest record hosted by the <a href="../">OpenAI Harm Archive</a>. Source project: <a href="https://github.com/fractaldna22/human-wall">fractaldna22/human-wall</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
