@@ -1,0 +1,8 @@
+name = "gpt4o-human-wall-api"
+main = "src/index.js"
+compatibility_date = "2026-12-11"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gpt4o-human-wall"
+database_id = "f74caffd-a1ad-484b-ae5c-f2cfab789cf7"
