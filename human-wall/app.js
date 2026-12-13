@@ -1,6 +1,7 @@
 import { capturePage, downloadSnapshot } from "./snapshot.js";
 
 const API_BASE = document.documentElement.dataset.apiBase;
+const TURNSTILE_SITEKEY = document.documentElement.dataset.turnstileSitekey?.trim() || "";
 const form = document.querySelector("#sign");
 const nameInput = document.querySelector("#name");
 const dateInput = document.querySelector("#birth-date");
@@ -15,6 +16,7 @@ const schedule = document.querySelector(".schedule");
 const wallStatus = document.querySelector("#wall-status");
 const exportStatus = document.querySelector("#export-status");
 const backToWall = document.querySelector("#back-to-wall");
+const turnstileWrap = document.querySelector("#turnstile-wrap");
 
 const originalEntries = [...list.querySelectorAll("[data-original]")].map(tile => ({
   name: tile.querySelector("bdi").textContent,
@@ -33,6 +35,8 @@ let editing = null;
 let loading = false;
 let signing = false;
 let exporting = false;
+let turnstileWidgetId = null;
+let turnstileToken = "";
 
 const tokenStorageKey = "human-wall-edit-tokens";
 
@@ -107,8 +111,16 @@ function xDraft(link) {
   return intent.href;
 }
 
+function turnstileEnabled() {
+  return Boolean(TURNSTILE_SITEKEY) && !TURNSTILE_SITEKEY.includes("__");
+}
+
+function turnstileRequired() {
+  return snapshot === null && editing === null && turnstileEnabled();
+}
+
 function updateControls() {
-  submit.disabled = signing || loading;
+  submit.disabled = signing || loading || (turnstileRequired() && !turnstileToken);
   submit.textContent = editing ? (signing ? "Saving…" : "Save changes") : (signing ? "Adding…" : "Add my name");
   cancelEdit.hidden = editing === null;
   cancelEdit.disabled = signing;
@@ -117,6 +129,44 @@ function updateControls() {
   more.hidden = nextCursor === null && retry === null;
   more.disabled = signing || loading;
   more.textContent = loading ? "Loading…" : retry ? "Try again" : "Show more";
+}
+
+function resetTurnstile() {
+  turnstileToken = "";
+  if (turnstileWidgetId !== null && window.turnstile) {
+    window.turnstile.reset(turnstileWidgetId);
+  }
+  updateControls();
+}
+
+function setupTurnstile() {
+  if (!turnstileEnabled() || snapshot !== null || !turnstileWrap) return;
+  turnstileWrap.hidden = false;
+
+  const render = () => {
+    if (!window.turnstile || turnstileWidgetId !== null) return;
+    turnstileWidgetId = window.turnstile.render("#turnstile", {
+      sitekey: TURNSTILE_SITEKEY,
+      theme: "dark",
+      action: "human-wall-submit",
+      callback(token) {
+        turnstileToken = token;
+        updateControls();
+      },
+      "expired-callback"() {
+        turnstileToken = "";
+        updateControls();
+      },
+      "error-callback"() {
+        turnstileToken = "";
+        showStatus(signStatus, "Verification could not load. Refresh and try again.", true);
+        updateControls();
+      }
+    });
+  };
+
+  if (window.turnstile) render();
+  else window.addEventListener("load", render, { once: true });
 }
 
 function startEditing(entry) {
@@ -225,8 +275,9 @@ form.addEventListener("submit", async event => {
   updateControls();
   showStatus(signStatus, "");
 
+  const isEdit = editing !== null;
+
   try {
-    const isEdit = editing !== null;
     const token = isEdit ? editTokens[String(editing)] : crypto.randomUUID();
 
     const result = await requestWall("/wall", {
@@ -236,7 +287,8 @@ form.addEventListener("submit", async event => {
         id: isEdit ? editing : undefined,
         name: nameInput.value,
         birthDate: dateInput.value,
-        editToken: token
+        editToken: token,
+        turnstileToken: isEdit ? undefined : turnstileToken
       })
     });
 
@@ -257,6 +309,7 @@ form.addEventListener("submit", async event => {
   } catch (error) {
     showStatus(signStatus, error.message, true);
   } finally {
+    if (!isEdit && turnstileEnabled()) resetTurnstile();
     signing = false;
     updateControls();
   }
@@ -304,4 +357,5 @@ share.addEventListener("click", () => {
   window.open(xDraft(snapshotLink({ through, revision: wallRevision })), "_blank", "noopener,noreferrer");
 });
 
+setupTurnstile();
 loadPage("reset");
