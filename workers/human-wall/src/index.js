@@ -78,9 +78,55 @@ function moderationKey(value) {
     .replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
+// Match short profanities as whole words to avoid blocking names like Scunthorpe.
+const PROFANITY = new Set([
+  "fuck", "fucker", "fuckers", "fucking", "fuckoff", "fuckyou", "motherfucker",
+  "motherfuckers", "shit", "bullshit", "shithead", "asshole", "assholes",
+  "bitch", "bitches", "bastard", "bastards", "cunt", "cunts", "dickhead",
+  "μαλακα", "μαλακασ", "μαλακεσ", "γαμω", "γαμησου", "γαμηθειτε",
+  "πουτανα", "πουτανεσ", "καριολη", "καριολα", "αρχιδι", "σκατα",
+  "arschloch", "wichser", "hurensohn", "fotze", "scheisse", "fickdich"
+]);
+
+function profanityKey(value) {
+  return moderationKey(value).replace(/ς/g, "σ").replace(/ß/g, "ss");
+}
+
+const BAN_MS = 86400000;
+async function banKey(request, env) {
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (!ip || !env.ADMIN_SECRET) return null;
+  const bytes = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", bytes.encode(env.ADMIN_SECRET),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const digest = await crypto.subtle.sign("HMAC", key, bytes.encode("wall-ban-v1:" + ip));
+  return [...new Uint8Array(digest)].map(n => n.toString(16).padStart(2, "0")).join("");
+}
+
+async function activeBan(db, tag, now) {
+  const lookup = () => db.prepare("SELECT expires FROM wall_ip_bans WHERE tag = ? AND expires > ?")
+    .bind(tag, now).first();
+  try {
+    return await lookup();
+  } catch (error) {
+    if (!String(error).includes("no such table: wall_ip_bans")) throw error;
+    await db.prepare("CREATE TABLE IF NOT EXISTS wall_ip_bans (tag TEXT PRIMARY KEY, expires INTEGER NOT NULL)").run();
+    return lookup();
+  }
+}
+
+async function recordBan(db, tag, now) {
+  await db.batch([
+    db.prepare("DELETE FROM wall_ip_bans WHERE expires <= ?").bind(now),
+    db.prepare("INSERT INTO wall_ip_bans(tag, expires) VALUES (?, ?) ON CONFLICT(tag) DO UPDATE SET expires = max(expires, excluded.expires)").bind(tag, now + BAN_MS)
+  ]);
+}
+
 function isBlockedName(name) {
   const key = moderationKey(name);
-  return BLOCKED_FRAGMENTS.some(fragment => key.includes(fragment));
+  return BLOCKED_FRAGMENTS.some(fragment => key.includes(fragment))
+    || PROFANITY.has(profanityKey(name))
+    || name.split(/[^\p{L}\p{M}\p{N}@$|+]+/u).some(word => PROFANITY.has(profanityKey(word)));
 }
 
 function softRateLimit(request) {
@@ -206,7 +252,21 @@ async function writeEntry(request, env) {
     return json(request, { error: "Enter a name between 1 and 64 characters." }, 400);
   }
 
-  if (isBlockedName(name)) {
+  const blocked = isBlockedName(name);
+  try {
+    const tag = await banKey(request, env);
+    if (tag) {
+      const now = Date.now();
+      if (await activeBan(env.DB, tag, now)) {
+        return json(request, { error: "Submissions from this connection are temporarily blocked." }, 403);
+      }
+      if (blocked) await recordBan(env.DB, tag, now);
+    }
+  } catch {
+    console.error("Wall ban storage unavailable");
+    return json(request, { error: "Please try again later." }, 503);
+  }
+  if (blocked) {
     return json(request, { error: "This entry cannot be added." }, 400);
   }
 
