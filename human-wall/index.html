@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-api-base="https://gpt4o-human-wall-api.irislab.workers.dev">
+<html lang="en" data-api-base="https://gpt4o-human-wall-api.irislab.workers.dev" data-turnstile-sitekey="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +10,7 @@
   <title>Human Wall · OpenAI Harm Archive</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js" defer></script>
   <script type="module" src="./app.js"></script>
 </head>
@@ -44,6 +45,7 @@
           </label>
           <button class="primary" id="submit-entry" type="submit" disabled>Add my name</button>
         </div>
+        <div id="turnstile-wrap" hidden><div id="turnstile"></div></div>
         <p class="form-note">No account needed. Entries are public. A private edit key is stored only in this browser so you can correct your own entry later.</p>
         <button class="secondary cancel-edit" id="cancel-edit" type="button" hidden>Cancel edit</button>
         <p id="sign-status" class="status" role="status" hidden></p>
