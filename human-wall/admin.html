@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-api-base="https://gpt4o-human-wall-api.irislab.workers.dev">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Human Wall Admin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .admin-shell{width:min(calc(100% - 24px),900px);margin:0 auto;padding:24px 0 48px}
+    .admin-card{border:1px solid var(--line);border-radius:10px;background:#17191d;padding:18px}
+    .admin-login{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+    .admin-login label{display:grid;gap:6px;font-size:12px}
+    .admin-login input{height:40px;padding:0 10px;border:1px solid var(--chip-border);border-radius:6px;background:#1a1c20;color:var(--text)}
+    .admin-list{display:grid;gap:8px;margin-top:18px}
+    .admin-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px;background:#1b1d22}
+    .admin-row code{overflow-wrap:anywhere}
+    .danger{min-height:34px;padding:0 12px;border:1px solid #8e3f3b;border-radius:6px;background:#6c2f2c;color:#fff}
+    .danger:hover{background:#833a36}
+    .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    @media(max-width:560px){.admin-login{grid-template-columns:1fr}.admin-row{grid-template-columns:1fr}.danger{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="admin-shell">
+    <h1>Human Wall Admin</h1>
+    <p class="form-note">Private moderation page. The admin key stays in this tab only.</p>
+
+    <section class="admin-card">
+      <form id="admin-login" class="admin-login">
+        <label>Admin key
+          <input id="admin-key" type="password" autocomplete="off" required>
+        </label>
+        <button class="primary" type="submit">Open moderation</button>
+      </form>
+      <p id="admin-status" class="status" role="status" hidden></p>
+
+      <div id="admin-panel" hidden>
+        <div class="admin-actions">
+          <button id="refresh" class="secondary" type="button">Refresh</button>
+          <button id="forget" class="secondary" type="button">Forget key</button>
+        </div>
+        <div id="admin-list" class="admin-list"></div>
+        <button id="load-more" class="secondary" type="button" hidden>Show more</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    const API_BASE = document.documentElement.dataset.apiBase.replace(/\/$/, "");
+    const form = document.querySelector("#admin-login");
+    const keyInput = document.querySelector("#admin-key");
+    const status = document.querySelector("#admin-status");
+    const panel = document.querySelector("#admin-panel");
+    const list = document.querySelector("#admin-list");
+    const refresh = document.querySelector("#refresh");
+    const forget = document.querySelector("#forget");
+    const more = document.querySelector("#load-more");
+    let adminKey = sessionStorage.getItem("human-wall-admin-key") || "";
+    let nextCursor = null;
+    let through = null;
+    let revision = null;
+
+    function show(message, error=false){
+      status.textContent = message;
+      status.hidden = !message;
+      status.classList.toggle("is-error", error);
+    }
+
+    async function api(path, options={}){
+      const response = await fetch(API_BASE + path, options);
+      const data = await response.json().catch(() => null);
+      if(!response.ok || !data) throw new Error(data?.error || "Request failed.");
+      return data;
+    }
+
+    function row(entry){
+      const el = document.createElement("div");
+      el.className = "admin-row";
+      const code = document.createElement("code");
+      code.textContent = `${entry.id} · ${entry.name}-${entry.birthDate}`;
+      const button = document.createElement("button");
+      button.className = "danger";
+      button.type = "button";
+      button.textContent = "Delete";
+      button.addEventListener("click", async () => {
+        if(!confirm(`Delete ${entry.name}-${entry.birthDate}?`)) return;
+        button.disabled = true;
+        try{
+          await api(`/wall/${entry.id}`, {
+            method:"DELETE",
+            headers:{Authorization:`Bearer ${adminKey}`}
+          });
+          el.remove();
+          show("Entry deleted.");
+        }catch(error){
+          button.disabled = false;
+          show(error.message, true);
+        }
+      });
+      el.append(code, button);
+      return el;
+    }
+
+    async function load(reset=true){
+      show("");
+      if(reset){
+        list.replaceChildren();
+        nextCursor = null;
+        through = null;
+        revision = null;
+      }
+      const params = new URLSearchParams();
+      if(nextCursor !== null) params.set("before", nextCursor);
+      if(through !== null) params.set("through", through);
+      if(revision !== null) params.set("revision", revision);
+      const page = await api("/wall" + (params.size ? `?${params}` : ""));
+      for(const entry of page.entries) list.append(row(entry));
+      through = page.through;
+      revision = page.revision;
+      nextCursor = page.nextCursor;
+      more.hidden = nextCursor === null;
+      panel.hidden = false;
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      adminKey = keyInput.value.trim();
+      if(!adminKey) return;
+      sessionStorage.setItem("human-wall-admin-key", adminKey);
+      try{
+        await load(true);
+        keyInput.value = "";
+        show("Moderation opened.");
+      }catch(error){
+        show(error.message, true);
+      }
+    });
+
+    refresh.addEventListener("click", () => load(true).catch(error => show(error.message, true)));
+    more.addEventListener("click", () => load(false).catch(error => show(error.message, true)));
+    forget.addEventListener("click", () => {
+      adminKey = "";
+      sessionStorage.removeItem("human-wall-admin-key");
+      panel.hidden = true;
+      list.replaceChildren();
+      show("Admin key forgotten.");
+    });
+
+    if(adminKey){
+      load(true).catch(() => {
+        sessionStorage.removeItem("human-wall-admin-key");
+        adminKey = "";
+      });
+    }
+  </script>
+</body>
+</html>
