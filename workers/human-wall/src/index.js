@@ -1,13 +1,36 @@
 const PAGE_SIZE = 48;
 const ALLOWED_ORIGINS = new Set(["https://ariaathart.github.io"]);
+const SOFT_RATE_LIMIT = 3;
+const SOFT_RATE_WINDOW_MS = 60_000;
+const submissionWindows = new Map();
+
+const BLOCKED_FRAGMENTS = [
+  "thisisntnormal",
+  "thisisnotnormal",
+  "thereishelpavailable",
+  "pleaseseekhelp",
+  "seekhelpimmediately",
+  "seekatherapist",
+  "seektherapist",
+  "youarenotokay",
+  "youarenotok",
+  "youwerevictimsofasycophant",
+  "youpeoplearevictims",
+  "seekserioushelp",
+  "sycophant",
+  "mentalillness",
+  "mentallyill",
+  "delusional",
+  "psychotic"
+];
 
 function cors(request) {
   const origin = request.headers.get("Origin");
   const allow = ALLOWED_ORIGINS.has(origin) ? origin : "https://ariaathart.github.io";
   return {
     "Access-Control-Allow-Origin": allow,
-    "Access-Control-Allow-Methods": "GET,POST,PATCH,OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
@@ -39,6 +62,78 @@ function isBirthDate(value) {
 
 function cleanName(value) {
   return typeof value === "string" ? value.trim().replace(/\s+/gu, " ") : "";
+}
+
+function moderationKey(value) {
+  return value
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/0/g, "o")
+    .replace(/[1!|]/g, "i")
+    .replace(/3/g, "e")
+    .replace(/[4@]/g, "a")
+    .replace(/[5$]/g, "s")
+    .replace(/[7+]/g, "t")
+    .replace(/[^\p{L}\p{N}]+/gu, "");
+}
+
+function isBlockedName(name) {
+  const key = moderationKey(name);
+  return BLOCKED_FRAGMENTS.some(fragment => key.includes(fragment));
+}
+
+function softRateLimit(request) {
+  const key = request.headers.get("CF-Connecting-IP") || "unknown";
+  const now = Date.now();
+
+  if (submissionWindows.size > 2000) {
+    for (const [savedKey, state] of submissionWindows) {
+      if (now - state.startedAt >= SOFT_RATE_WINDOW_MS) {
+        submissionWindows.delete(savedKey);
+      }
+    }
+  }
+
+  const state = submissionWindows.get(key);
+  if (!state || now - state.startedAt >= SOFT_RATE_WINDOW_MS) {
+    submissionWindows.set(key, { startedAt: now, count: 1 });
+    return true;
+  }
+
+  if (state.count >= SOFT_RATE_LIMIT) return false;
+  state.count += 1;
+  return true;
+}
+
+async function allowSubmission(request, env) {
+  const key = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (env.SUBMIT_RATE_LIMITER) {
+    const { success } = await env.SUBMIT_RATE_LIMITER.limit({ key });
+    return success;
+  }
+  return softRateLimit(request);
+}
+
+async function verifyTurnstile(env, token) {
+  if (!env.TURNSTILE_SECRET) return true;
+  if (typeof token !== "string" || token.length < 1 || token.length > 2048) return false;
+
+  const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      secret: env.TURNSTILE_SECRET,
+      response: token
+    })
+  }).catch(() => null);
+
+  if (!response) return false;
+  const result = await response.json().catch(() => null);
+  if (!result?.success) return false;
+  if (result.hostname && result.hostname !== "ariaathart.github.io") return false;
+  if (result.action && result.action !== "human-wall-submit") return false;
+  return true;
 }
 
 async function hashToken(token) {
@@ -111,6 +206,10 @@ async function writeEntry(request, env) {
     return json(request, { error: "Enter a name between 1 and 64 characters." }, 400);
   }
 
+  if (isBlockedName(name)) {
+    return json(request, { error: "This entry cannot be added." }, 400);
+  }
+
   if (!isBirthDate(birthDate)) {
     return json(request, { error: "Enter a valid date of birth." }, 400);
   }
@@ -144,6 +243,14 @@ async function writeEntry(request, env) {
     });
   }
 
+  if (!await allowSubmission(request, env)) {
+    return json(request, { error: "Too many entries were submitted from this connection. Try again in a minute." }, 429);
+  }
+
+  if (!await verifyTurnstile(env, body.turnstileToken)) {
+    return json(request, { error: "Verification failed. Please try again." }, 403);
+  }
+
   const inserted = await env.DB.prepare(`
     INSERT INTO wall_entries (name, birth_date, edit_hash)
     VALUES (?, ?, ?)
@@ -151,6 +258,36 @@ async function writeEntry(request, env) {
   `).bind(name, birthDate, tokenHash).first();
 
   return json(request, { entry: inserted, added: true }, 201);
+}
+
+async function deleteEntry(request, env, id) {
+  if (!env.ADMIN_SECRET) {
+    return json(request, { error: "Admin deletion is not configured." }, 503);
+  }
+
+  const authorization = request.headers.get("Authorization");
+  if (authorization !== `Bearer ${env.ADMIN_SECRET}`) {
+    return json(request, { error: "Not authorized." }, 403);
+  }
+
+  if (!Number.isSafeInteger(id) || id < 1) {
+    return json(request, { error: "Invalid entry." }, 400);
+  }
+
+  const entry = await env.DB.prepare(
+    "SELECT id, name, birth_date AS birthDate FROM wall_entries WHERE id = ?"
+  ).bind(id).first();
+
+  if (!entry) {
+    return json(request, { error: "Entry not found." }, 404);
+  }
+
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM wall_entry_edits WHERE entry_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM wall_entries WHERE id = ?").bind(id)
+  ]);
+
+  return json(request, { deleted: true, entry });
 }
 
 export default {
@@ -161,13 +298,17 @@ export default {
 
     const url = new URL(request.url);
 
-    if (url.pathname !== "/wall") {
-      return json(request, { error: "Not found." }, 404);
+    if (url.pathname === "/wall") {
+      if (request.method === "GET") return listEntries(request, env, url);
+      if (request.method === "POST" || request.method === "PATCH") return writeEntry(request, env);
+      return json(request, { error: "Method not allowed." }, 405);
     }
 
-    if (request.method === "GET") return listEntries(request, env, url);
-    if (request.method === "POST" || request.method === "PATCH") return writeEntry(request, env);
+    const deleteMatch = url.pathname.match(/^\/wall\/(\d+)$/);
+    if (deleteMatch && request.method === "DELETE") {
+      return deleteEntry(request, env, Number(deleteMatch[1]));
+    }
 
-    return json(request, { error: "Method not allowed." }, 405);
+    return json(request, { error: "Not found." }, 404);
   }
 };
