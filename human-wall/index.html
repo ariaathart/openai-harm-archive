@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./styles.css">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js" defer></script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=20261214"></script>
 </head>
 <body>
   <nav class="archive-bar" aria-label="Archive">
@@ -63,6 +63,13 @@
     <section class="schedule-rows" aria-label="Model deprecation schedule">
       <div class="schedule-head" aria-hidden="true">
         <span>Shutdown Date</span><span>Model (Model ID)</span><span>Status</span><span>Replacement</span>
+      </div>
+
+      <div class="schedule-row">
+        <div class="shutdown"><span>Shutdown Date:</span><time datetime="2026-02-17">Feb 17, 2026</time></div>
+        <div class="models">GPT-4o Latest (<code>chatgpt-4o-latest</code>)</div>
+        <div class="model-status"><span>Status:</span><span class="badge">Deprecated</span></div>
+        <div class="replacement"><span>Replacement:</span><code>gpt-5.1-chat-latest</code></div>
       </div>
 
       <div class="schedule-row">
