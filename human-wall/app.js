@@ -63,7 +63,21 @@ if (snapshot !== null) {
   document.querySelector("#live-link").hidden = false;
 }
 
-dateInput.max = new Date().toISOString().slice(0, 10);
+function adultCutoff(now = new Date()) {
+  const year = now.getUTCFullYear() - 18;
+  const month = now.getUTCMonth();
+  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(year, month, Math.min(now.getUTCDate(), lastDay))).toISOString().slice(0, 10);
+}
+
+function refreshAgeLimit() {
+  dateInput.max = adultCutoff();
+}
+refreshAgeLimit();
+dateInput.addEventListener("focus", refreshAgeLimit);
+dateInput.addEventListener("input", refreshAgeLimit);
+window.addEventListener("pageshow", refreshAgeLimit);
+window.addEventListener("focus", refreshAgeLimit);
 
 function showStatus(element, message, isError = false) {
   element.textContent = message;
@@ -272,6 +286,9 @@ async function loadPage(mode) {
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (signing || loading || snapshot !== null) return;
+
+  refreshAgeLimit();
+  if (!dateInput.reportValidity() || dateInput.value > dateInput.max) return;
 
   signing = true;
   updateControls();
