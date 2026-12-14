@@ -53,6 +53,13 @@ function readCursor(value) {
   return /^\d+$/.test(value) && Number.isSafeInteger(cursor) ? cursor : NaN;
 }
 
+function adultCutoff(now = new Date()) {
+  const year = now.getUTCFullYear() - 18;
+  const month = now.getUTCMonth();
+  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(year, month, Math.min(now.getUTCDate(), lastDay))).toISOString().slice(0, 10);
+}
+
 function isBirthDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   if (value < "0001-01-01" || value > new Date().toISOString().slice(0, 10)) return false;
@@ -272,6 +279,10 @@ async function writeEntry(request, env) {
 
   if (!isBirthDate(birthDate)) {
     return json(request, { error: "Enter a valid date of birth." }, 400);
+  }
+
+  if (birthDate > adultCutoff()) {
+    return json(request, { error: "You must be at least 18 to join the Human Wall." }, 400);
   }
 
   const tokenHash = await hashToken(body.editToken);
