@@ -228,6 +228,8 @@ function showEntries(entries, append, target = list) {
   let index = 0;
 
   for (const entry of entries) {
+    // This submission represents the API model listed separately in the schedule.
+    if (entry.name.toLowerCase() === "chatgpt-4o" && entry.birthDate === "2026-01-31") continue;
     if (isOriginal(entry)) continue;
     const tile = entryTile(entry, target === list);
     const slot = free[index++];
