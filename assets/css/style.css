@@ -575,6 +575,8 @@ th { font-family: var(--font-mono); font-size: .75rem; text-transform: uppercase
   max-width: 30rem; box-shadow: 6px 6px 0 var(--rule);
 }
 .fig--exhibit a { background: #fff; }
+/* Links in figure captions are ordinary text links, not image frames. */
+.fig figcaption a { display: inline; border: 0; background: none; }
 .exhibit-label {
   font-family: var(--font-mono); font-size: .75rem !important; text-transform: uppercase; letter-spacing: .16em;
   font-weight: 700; color: var(--accent); margin: 0 0 .75rem !important;
@@ -686,6 +688,60 @@ h2 .ln, h3 .ln, h4 .ln, dt .ln, time .ln { display: inline; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin-bottom: .35rem; }
 .site-footer h2 { font-family: var(--font-mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--text); }
+
+/* ---------- Featured investigation (EV-0016) and GPT-4o Benefits Study (EV-0017) ---------- */
+/* Three-line headline: each line is its own block so the composition holds where width permits. */
+.expose-headline {
+  font-family: var(--font-serif); font-weight: 700; text-transform: none;
+  font-size: clamp(1.45rem, 3.4vw, 2.1rem); line-height: 1.12; letter-spacing: -.005em; margin: 0 0 1.25rem;
+}
+.expose-headline span { display: block; }
+.expose-headline .hl-accent { color: var(--accent); }
+.expose-note { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .04em; color: var(--text-muted); max-width: 46rem; }
+.expose-feature {
+  border: 2px solid var(--rule-strong); border-top: 6px solid var(--accent);
+  background: var(--surface); padding: clamp(1.5rem, 4vw, 3rem);
+}
+.expose-feature .intro-text { max-width: 46rem; }
+.expose-feature .expose-note { margin: 1.25rem 0 0; }
+.expose-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.expose-toc a { font-weight: 600; }
+.part-num { font-family: var(--font-mono); font-size: .85rem; letter-spacing: .14em; color: var(--accent); margin: 0 0 .35rem; }
+/* What kind of statement follows: documented fact, quotation, author observation, research finding, analysis, question. */
+.kind {
+  display: inline-block; font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text-muted); border: 1px solid var(--rule); padding: .15rem .45rem; margin: 1.25rem 0 .5rem;
+}
+.kind--question { color: var(--accent); border-color: var(--accent); }
+.kind-legend { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 0; }
+.kind-legend .kind { margin: 0; }
+.ask { border-left: 6px solid var(--accent); background: var(--surface); padding: 1rem 1.25rem; margin: .25rem 0 2rem; }
+.ask p { font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.45; margin: 0 0 .6rem; }
+.ask p:last-child { margin-bottom: 0; }
+.compare-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; margin: 1.5rem 0 2rem; }
+.compare-grid .fig { margin: 0; }
+@media (min-width: 48rem) { .compare-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.compare-grid figcaption strong { color: var(--text); }
+.stat--hero .stat-value { font-size: clamp(2rem, 4vw, 2.75rem); overflow-wrap: normal; word-break: normal; }
+.data-context { border: 2px solid var(--rule-strong); background: var(--surface); padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; max-width: 52rem; }
+.data-context p { margin: 0 0 .6rem; }
+.data-context p:last-child { margin-bottom: 0; }
+.callout-figure { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1; color: var(--accent); margin: 0 0 .5rem; }
+.litany p { font-family: var(--font-serif); font-size: clamp(1.1rem, 2.2vw, 1.4rem); margin: 0 0 .85rem; }
+.litany .litany-turn { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 700; color: var(--accent); margin: 2rem 0; }
+.weights-call { font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; margin: 2.5rem 0 1.5rem; }
+.data-table { max-width: 52rem; margin: 1rem 0 2rem; }
+.data-table td.num, .data-table th.num { text-align: right; white-space: nowrap; }
+/* Bar chart on a full 0–100% scale (the default .bar-chart scale is 0–50%). */
+.bar-chart--100 .bar { width: calc(var(--v) * 1%); }
+.bar-chart--100 .bar-axis span { left: calc(var(--t) * 1%); }
+.bar-chart--100 .bar-track {
+  background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(25% - 1px), var(--rule) calc(25% - 1px), var(--rule) 25%);
+}
+.bar-chart .bar-caption { font-family: var(--font-serif); font-weight: 700; font-size: 1.1rem; line-height: 1.35; margin: 0 0 .35rem; }
+.bar-chart .bar-base { font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted); margin: 0 0 1rem; }
+.bar-chart .bar-count { font-family: var(--font-mono); font-size: .7em; font-weight: 400; color: var(--text-muted); margin-left: .35rem; }
+.bar--inside .bar-count { color: inherit; opacity: .85; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 @media print {
