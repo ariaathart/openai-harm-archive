@@ -229,6 +229,47 @@ function isOriginal(entry) {
   );
 }
 
+const counter = document.createElement("p");
+counter.id = "wall-count";
+counter.setAttribute("role", "status");
+counter.style.cssText = "text-align:center;margin:12px 0;font-size:1.1rem;font-weight:600";
+document.querySelector(".callout-line").after(counter);
+
+function isVisitor(entry) {
+  return !(entry.name.toLowerCase() === "chatgpt-4o" && entry.birthDate === "2026-01-31")
+    && !isOriginal(entry);
+}
+
+let pages = new Map();
+function readMore(cache, before, through, revision) {
+  if (!cache.has(before)) {
+    cache.set(before, fetchPage({ before, through, revision }).catch(error => {
+      cache.delete(before);
+      throw error;
+    }));
+  }
+  return cache.get(before);
+}
+
+function countLabel(total) {
+  return total.toLocaleString("en-US") + " names on the Human Wall";
+}
+
+async function countWall(page, cache) {
+  let total = originalEntries.length;
+  while (cache === pages) {
+    total += page.entries.filter(isVisitor).length;
+    const complete = page.nextCursor === null;
+    counter.textContent = (complete ? "" : "At least ") + countLabel(total);
+    if (complete) return;
+    try {
+      page = await readMore(cache, page.nextCursor, page.through, page.revision);
+    } catch {
+      return; // Keep the lower bound until Show more retries.
+    }
+  }
+}
+
 function showEntries(entries, append, target = list) {
   const slots = [...target.querySelectorAll(".vacant[aria-hidden]")];
   if (!append) {
@@ -242,9 +283,7 @@ function showEntries(entries, append, target = list) {
   let index = 0;
 
   for (const entry of entries) {
-    // This submission represents the API model listed separately in the schedule.
-    if (entry.name.toLowerCase() === "chatgpt-4o" && entry.birthDate === "2026-01-31") continue;
-    if (isOriginal(entry)) continue;
+    if (!isVisitor(entry)) continue;
     const tile = entryTile(entry, target === list);
     const slot = free[index++];
     if (slot) {
@@ -262,11 +301,13 @@ async function loadPage(mode) {
   loading = true;
   updateControls();
   try {
-    const page = await fetchPage({
-      before: append ? nextCursor : null,
-      through: append ? through : snapshot,
-      revision: append ? wallRevision : snapshotRevision
-    });
+    const page = append
+      ? await readMore(pages, nextCursor, through, wallRevision)
+      : await fetchPage({ before: null, through: snapshot, revision: snapshotRevision });
+    if (!append) pages = new Map([[null, page]]);
+    if (!append || counter.textContent.startsWith("At least")) {
+      void countWall(pages.get(null), pages);
+    }
 
     showEntries(page.entries, append);
     through = page.through;
@@ -352,7 +393,11 @@ async function captureWall(cutoff) {
     cursor = page.nextCursor;
   } while (cursor !== null);
 
-  return capturePage(schedule, target => showEntries(entries, false, target));
+  return capturePage(schedule, target => {
+    showEntries(entries, false, target);
+    const label = target.closest(".schedule")?.querySelector("#wall-count");
+    if (label) label.textContent = countLabel(originalEntries.length + entries.filter(isVisitor).length);
+  });
 }
 
 save.addEventListener("click", async () => {
